@@ -33,14 +33,28 @@ The boards communicate directly, so no router or internet connection is needed.
 
 ## Hardware
 
-- 2 × ESP8266 boards with `D0`–`D8` pin labels, such as NodeMCU or Wemos D1 mini
-- 4-digit 7-segment display driven by 74HC595 shift registers
-- Electric door lock with a suitable driver (relay or transistor) and power supply
-- Light sensor and an 8-channel analog multiplexer with three select lines
-- DHT22 temperature sensor
-- Fan with a suitable driver
-- Trigger/echo ultrasonic distance sensor, such as HC-SR04
-- 4 LEDs with resistors and 4 push buttons
+The build in the photos is based on [KITS4.ME](https://www.kits4.me) boards and modules. Equivalent modules can be used instead.
+
+**Both controllers**
+
+- D1 mini style ESP8266 board (one per controller). Other ESP8266 boards with `D0`–`D8` pin labels, such as NodeMCU, should also work
+- KITS4.ME IoT base board (one per controller), which breaks out the pins to labeled connectors
+
+**Lock controller**
+
+- 4-digit 7-segment display module driven by 74HC595 shift registers
+- 5 V single-channel relay module (SRD-05VDC-SL-C)
+- Electric solenoid door lock and a power supply that matches its rating
+
+**Puzzle controller**
+
+- Light sensor (LDR) module
+- 8-channel analog multiplexer board
+- DHT temperature sensor module. The code is set to DHT22; for a DHT11, change `DHTTYPE` in `main.ino`
+- DC motor with a fan blade and a dual-channel motor driver module
+- HC-SR04 ultrasonic distance sensor
+- LED board with 4 LEDs (red, green, blue, yellow) and resistors
+- Button board with 4 push buttons in matching colors
 
 > ESP8266 pins use 3.3 V logic and cannot power a lock or a fan directly. If the ultrasonic sensor runs on 5 V, step its echo signal down to 3.3 V.
 
@@ -51,7 +65,7 @@ The boards communicate directly, so no router or internet connection is needed.
 | D5 | Display clock (CLK) |
 | D6 | Display latch |
 | D7 | Display data |
-| D4 | Door lock driver (HIGH = unlocked) |
+| D4 | Door lock relay input (HIGH = unlocked) |
 
 ### Puzzle controller pins
 
@@ -66,7 +80,7 @@ Several pins are assigned to more than one component:
 | D5 | Multiplexer S0 | Red button |
 | D6 | Multiplexer S1 | Yellow button |
 | D7 | Multiplexer S2 | Green button |
-| D8 | Fan driver | Red LED |
+| D8 | Fan motor driver input | Red LED |
 | A0 | Multiplexer output (light sensor on channel 0) | – |
 
 Buttons connect the pin to GND when pressed.
