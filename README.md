@@ -2,6 +2,10 @@
 
 An escape room built on two ESP8266 boards. Players solve four physical puzzles in sequence. Each solved puzzle reveals one more digit of a 4-digit code, and entering the full code on a phone unlocks the door.
 
+| Puzzle controller | Lock controller |
+|:---:|:---:|
+| <img src="images/puzzle-controller.webp" alt="Puzzle controller board wired to the temperature, light and distance sensors, a fan, four buttons and four LEDs" width="400"> | <img src="images/lock-controller.webp" alt="Lock controller board wired to a 4-digit display, a relay and an electric door lock" width="400"> |
+
 ## How it works
 
 ```mermaid
@@ -130,6 +134,7 @@ The network is open by default and the endpoints have no authentication, so this
 
 ```
 escape_room_iot/
+├── images/                     # Project photos
 ├── Lock_Controller.ino/        # Lock controller sketch folder (rename before opening)
 │   ├── ProjectSimAYearB.ino    # Display and lock logic
 │   └── wifi.ino                # Access point and web server
